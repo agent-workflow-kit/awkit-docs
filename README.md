@@ -44,6 +44,7 @@ Browse every repository on the [organization page](https://github.com/agent-work
 | jobsctl | L1 | Generic job queue with concurrency caps and ordering. |
 | gatectl | L1 | Policy decisions with first-class shadow mode. |
 | memoctl | L1 | Uncommitted shared knowledge for agents. |
+| verifyctl | L1 | Runs a repo's declared checks and reports the result. |
 | slack-notice | L1 | Slack notification channel. |
 | ha-notice | L1 | Home Assistant notification channel. |
 | wsl-notice | L1 | Windows toast notification channel from WSL. |

@@ -19,7 +19,7 @@ Priority: the **review slice** first, the **ticket slice** in parallel. The shar
 | Tickets | ticketctl → ticket-queue → ticket-work (needs base + forgectl) |
 | Notify | slack-notice, ha-notice, wsl-notice → notice-route |
 | Response | review-respond (needs base + forgectl + pr-comment + wtctl) |
-| Support | memoctl, ticket-create |
+| Support | memoctl, ticket-create, verifyctl |
 | Harness | awkit |
 | Post-v1 | session-audit, self-improve |
 
