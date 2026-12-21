@@ -229,9 +229,9 @@ Runs the checks a repository declares and reports the result.
 - Commands: `run --tier lite|full [--base <ref>] [--scope auto|all|<package>]...`, `validate`, `show-declaration`, `last --tier lite|full [--repo <id>]`, `prune`.
 - Uses: `git` (L0). None among our tools.
 - Notes: verifyctl's `docs/interface.md` is the single normative source for its rules.
-  - A declaration names `lite` and `full` steps as argv arrays, optionally per package with paths and dependencies. It is the committed file `.verifyctl.yaml` or a `repos.<id>.declaration` entry in user config, which wins. A committed file runs only when user config enables that repo, so callers must not run it on a checkout of third-party code (section 13.2 rule 6).
-  - A run is `pass`, `fail` or `not_declared` (exit 0, 12, 10) and records the commit and the dirty state. `not_declared` means nothing was verified, which includes a run that found no changed file. Only one run per working tree at a time (exit 20, `reason: busy`).
-  - `last` answers which commit last passed a tier with every package on a clean tree. The full tier is never an automatic gate; the caller decides when to run it.
+  - A declaration names `lite` and `full` steps as argv arrays, optionally per package with paths and dependencies. It is the committed file `.verifyctl.yaml` or a `repos.<id>.declaration` entry in user config, which wins. A committed file runs only when user config enables that repo. A tool or automation must not run `verifyctl run` on a checkout of third-party code, nor on a working tree that a third-party-reading or tainted session has written (section 13.2 rule 6).
+  - A run is `pass`, `fail` or `not_declared` and records the commit and the dirty state. `not_declared` means nothing was verified: exit 10 when nothing is declared, 22 (`no_changes`) when there was no changed file and 23 (`tier_missing`) when a selected package lacks the tier. A caller reads `reason`, not only the exit code. Only one run per working tree at a time (exit 20, `reason: busy`, or `stale_step` while the step of a killed run is still alive).
+  - `last` answers which commit of the current branch last passed a tier with every package on a clean tree. The full tier is never an automatic gate; the caller decides when to run it.
   - No forge, network, credentials, model step, audit log or hooks, and no forgery protection: the checks guard against accidents.
 
 #### slack-notice, ha-notice, wsl-notice
